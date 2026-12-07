@@ -9,9 +9,16 @@ public class MqttMachineClient {
     private boolean topicIdFound = false ;
 
     public MqttMachineClient(List<Machine> machines)throws Exception {
-        client  =  new MqttClient(
-                "tcp://localhost:1883",
-                "MachineClient"
+
+            String broker = System.getenv("MQTT_BROKER");
+
+    if (broker == null) {
+        broker = "tcp://localhost:1883";
+    }
+
+     client = new MqttClient(
+            broker,
+            "MachineClient"
                 );
         client.connect();
         System.out.println("Client Connected to Mqtt Broker ");
