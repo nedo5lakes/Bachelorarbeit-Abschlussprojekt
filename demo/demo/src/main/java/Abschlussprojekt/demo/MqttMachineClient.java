@@ -14,7 +14,7 @@ public class MqttMachineClient {
                 "MachineClient"
                 );
         client.connect();
-        System.out.println("Client Connected to Mqtt Broker ");
+        System.out.println("MachineClient Connected to Mqtt Broker ");
 
         // Subscribe
 
@@ -48,9 +48,9 @@ public class MqttMachineClient {
 
     public void PublishMachine(Machine machine) throws Exception {
         String topic = "machines/" + machine.getMachineid() + "/data";
-        String message = "{ machineID : " + machine.getMachineid()
-                + "| running :  " + machine.isRunning()
-                + "| Temperature : " + machine.getTemperature() + " } " ;
+        String message =  machine.getMachineid()
+                + "|" + machine.isRunning()
+                + "|" + machine.getTemperature() ;
 
         MqttMessage MachineMqttMessage =  new MqttMessage(message.getBytes());
         MachineMqttMessage.setQos(1);

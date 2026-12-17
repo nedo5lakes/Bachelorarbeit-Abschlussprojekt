@@ -4,12 +4,19 @@ public class Machine {
     private final int machineid;
     private boolean running ;
     private double temperature ;
+    private long lastUpdated;
 
     public Machine(int machineid){
         this.machineid = machineid;
         this.running = false;
         this.temperature = 0;
 
+    }
+    public Machine(int machineid, boolean running , double temperature){
+        this.machineid = machineid ;
+        this.running = running;
+        this.temperature = temperature ;
+        this.lastUpdated = System.currentTimeMillis();
     }
 
     public void startMachine(){
@@ -18,7 +25,7 @@ public class Machine {
             System.out.println("Machine started");
 
         } else {
-            System.out.println("Machine is already running");
+            System.out.println("Machine is already stopped");
         }
 
     }
@@ -57,5 +64,8 @@ public class Machine {
     }
     public double getTemperature() {
         return temperature;
+    }
+    public long getLastUpdated() {
+        return lastUpdated;
     }
 }
